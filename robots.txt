@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /leads-admin.html
+Disallow: /config.js
 Disallow: /admin/
 
 Sitemap: https://growity.in/sitemap.xml

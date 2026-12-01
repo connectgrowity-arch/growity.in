@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>GROWITY Admin – Lead Management</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F5EE;--bd:#E4E9E7;--tx:#0B1F21;--mu:#5E7274;--c1:#1CC4B6;--c2:#035456;--mint:#D6F5F0;--mid:#012E30;--amb:#F2A93B;--err:#c0392b;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.5 Inter,system-ui,Arial,sans-serif}
+h1,h2,h3,.btn,.num{font-family:Outfit,Inter,Arial,sans-serif}
+.top{background:var(--mid);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;gap:12px;flex-wrap:wrap}.top img{height:32px}.top span{color:#7FE0D6;font-size:13px}
+.btn{border:2px solid var(--c1);background:var(--c1);color:var(--mid);font-weight:600;font-size:14px;padding:9px 16px;border-radius:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}.btn:disabled{opacity:.5}.btn.g{background:transparent;color:var(--c2);border-color:var(--c2)}.top .btn.g{color:#fff;border-color:#7FE0D6}
+input,select,textarea{font:inherit;color:var(--tx);background:#fff;border:1px solid #c9d3d1;border-radius:10px;padding:0 12px;height:42px;width:100%}textarea{height:auto;padding:10px 12px;min-height:70px}
+:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.login{max-width:400px;margin:12vh auto;background:#fff;border:1px solid var(--bd);border-radius:16px;padding:32px;box-shadow:0 8px 24px rgba(1,46,48,.08)}.login .logo-badge{background:var(--mid);padding:8px 16px;border-radius:10px;display:inline-block;margin-bottom:16px}.login img{height:30px;display:block}.login label{display:block;font-weight:600;color:var(--c2);margin:14px 0 6px;font-size:14px}
+.err{color:var(--err);font-size:13px;margin-top:10px;min-height:18px}
+main{max-width:1400px;margin:auto;padding:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:18px}.stat{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:12px 14px;cursor:pointer}.stat.on{border-color:var(--c2);background:var(--mint)}.stat small{color:var(--mu);font-size:12px}.num{display:block;font-size:28px;font-weight:700;color:var(--c2)}
+.bar{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto auto;gap:10px;margin-bottom:14px;align-items:center}.bar label{font-size:13px;display:flex;gap:6px;align-items:center;white-space:nowrap}.bar label input{width:auto;height:auto}
+.tw{background:#fff;border:1px solid var(--bd);border-radius:14px;overflow:auto}table{border-collapse:collapse;width:100%;min-width:1100px}th{background:var(--mint);color:var(--c2);text-align:left;font-size:12px;padding:10px 12px;position:sticky;top:0;white-space:nowrap}td{padding:10px 12px;border-top:1px solid var(--bd);font-size:14px;vertical-align:top}td:first-child{white-space:nowrap}tr.r{cursor:pointer}tr.r:hover{background:#f3faf8}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--mint);color:var(--c2);white-space:nowrap}.pill.New{background:var(--amb);color:var(--mid)}.pill.Lost{background:#e4e9e7;color:var(--mu)}.pill.Converted{background:var(--c2);color:#fff}.due{color:var(--err);font-weight:600}
+.empty{padding:40px;text-align:center;color:var(--mu)}
+.dr{position:fixed;inset:0 0 0 auto;width:min(720px,100%);background:#fff;box-shadow:-20px 0 48px rgba(1,46,48,.25);overflow:auto;padding:22px;z-index:20;padding-top:calc(22px + env(safe-area-inset-top,0px))}.ov{position:fixed;inset:0;background:rgba(1,46,48,.45);z-index:10}
+.dr h2{margin:0;color:var(--c2)}.sec{border-top:1px solid var(--bd);margin-top:18px;padding-top:14px}.sec h3{margin:0 0 10px;font-size:16px;color:var(--c2)}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:14px}.kv b{color:var(--mu);font-weight:500}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{background:#f8faf9;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px}.item small{color:var(--mu)}
+.hid{display:none}
+@media(max-width:900px){.bar{grid-template-columns:1fr 1fr}.kv{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="login" class="login">
+  <div class="logo-badge"><img src="assets/logo.png" alt="Growity"></div>
+  <h1 style="margin:0;color:var(--c2);font-size:24px">Lead Management Sign in</h1>
+  <form id="lf">
+    <label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
+    <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+    <div class="err" id="le" role="alert"></div>
+    <button class="btn" id="lb" style="width:100%;margin-top:6px;justify-content:center">Sign in</button>
+  </form>
+  <p style="margin:16px 0 0;font-size:13px;display:flex;justify-content:space-between;">
+    <a href="admin.html" style="color:var(--c2);font-weight:600;text-decoration:none">← CMS Panel</a>
+    <a href="index.html" style="color:var(--c2);font-weight:600;text-decoration:none">Live Website ↗</a>
+  </p>
+</div>
+<div id="app" class="hid">
+<div class="top">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <img src="assets/logo.png" alt="Growity">
+    <span id="who"></span>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="btn g" href="admin.html">CMS Panel</a>
+    <a class="btn g" href="discovery.html" target="_blank">Discovery Form</a>
+    <button class="btn g" id="rf">Refresh</button>
+    <button class="btn g" id="csv">Export CSV</button>
+    <button class="btn g" id="xl">Export Excel</button>
+    <button class="btn g" id="so">Sign out</button>
+  </div>
+</div>
+<main><div class="stats" id="stats"></div>
+<div class="bar"><input id="q" type="search" placeholder="Search lead ID, business, contact, phone, email…" aria-label="Search"><select id="fs" aria-label="Status"></select><select id="fi" aria-label="Industry"></select><select id="fb" aria-label="Budget"></select><select id="fp" aria-label="Proposal stage"></select><label><input type="checkbox" id="fd"> Follow-up due</label><span id="cnt" style="color:var(--mu);font-size:13px"></span></div>
+<div class="tw"><table><thead><tr><th>Lead ID</th><th>Business</th><th>Contact</th><th>Phone</th><th>Email</th><th>Industry</th><th>Services</th><th>Budget</th><th>Submitted</th><th>Status</th><th>Proposal</th><th>Follow-up</th></tr></thead><tbody id="tb"></tbody></table><div class="empty hid" id="em0"></div></div></main>
+<div id="ovl" class="ov hid"></div><aside id="dr" class="dr hid" aria-label="Lead details"></aside></div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.mini.min.js"></script>
+<script>
+const G=window.GROWITY_CONFIG||{};const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ST=["New","Contacted","Proposal in Progress","Proposal Sent","Converted","Lost"],PS=["Not started","Gathering info","Drafting","Internal review","Sent","Revision requested","Accepted"];
+if(!G.SUPABASE_URL||!G.SUPABASE_ANON_KEY){$("le").textContent="Supabase is not configured in config.js (SUPABASE_URL & SUPABASE_ANON_KEY required).";$("lb").disabled=true}
+const sb=(G.SUPABASE_URL&&G.SUPABASE_ANON_KEY&&typeof supabase!=="undefined")?supabase.createClient(G.SUPABASE_URL,G.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true}}):null;
+let L=[],FU={},cur=null,fStat="";
+const today=()=>new Date().toISOString().slice(0,10);
+const fmt=d=>d?new Date(d).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}):"";
+const fd=d=>d?new Date(d+"T00:00:00").toLocaleDateString("en-IN",{dateStyle:"medium"}):"—";
+async function gate(){const{data:{session}}=await sb.auth.getSession();if(!session){show(false);return}
+ const{data,error}=await sb.from("client_discovery_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();
+ if(error||!data){if(error)console.error("Admin gate error:",error);await sb.auth.signOut();show(false);$("le").textContent=error?("Admin check error: "+error.message):"This account is not authorised for the admin area.";return}
+ $("who").textContent=session.user.email;show(true);await load()}
+function show(a){$("login").classList.toggle("hid",a);$("app").classList.toggle("hid",!a)}
+$("lf").onsubmit=async e=>{e.preventDefault();if(!sb)return;$("le").textContent="";$("lb").disabled=true;const{error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});$("lb").disabled=false;if(error){$("le").textContent="Invalid email or password.";return}$("pw").value="";gate()};
+function wipe(){L=[];FU={};cur=null;$("tb").innerHTML="";$("stats").innerHTML="";$("dr").innerHTML="";$("dr").classList.add("hid");$("ovl").classList.add("hid");show(false)}
+$("so").onclick=async()=>{if(sb)await sb.auth.signOut();wipe()};
+$("rf").onclick=load;
+async function load(){const[a,b]=await Promise.all([sb.from("client_discovery_leads").select("*").order("created_at",{ascending:false}).limit(2000),sb.from("client_discovery_followups").select("lead_uuid,due_date,done").eq("done",false)]);
+ if(a.error){alert("Could not load leads: "+a.error.message);return}L=a.data;FU={};(b.data||[]).forEach(f=>{if(!FU[f.lead_uuid]||f.due_date<FU[f.lead_uuid])FU[f.lead_uuid]=f.due_date});L.forEach(l=>l._fu=FU[l.id]||null);opts();render()}
+function opts(){const u=k=>[...new Set(L.map(l=>l[k]).filter(Boolean))].sort();const f=(id,lab,arr)=>{const v=$(id).value;$(id).innerHTML=`<option value="">${lab}</option>`+arr.map(x=>`<option>${esc(x)}</option>`).join("");$(id).value=v};
+ f("fs","All statuses",ST);f("fi","All industries",u("industry"));f("fb","All budgets",u("budget"));f("fp","All proposal stages",PS)}
+function filt(){const q=$("q").value.trim().toLowerCase(),s=$("fs").value||fStat,i=$("fi").value,b=$("fb").value,p=$("fp").value,d=$("fd").checked;
+ return L.filter(l=>(!s||l.status===s)&&(!i||l.industry===i)&&(!b||l.budget===b)&&(!p||l.proposal_stage===p)&&(!d||(l._fu&&l._fu<=today()))&&(!q||[l.lead_id,l.company,l.contact_person,l.phone,l.whatsapp,l.email,l.industry].join(" ").toLowerCase().includes(q)))}
+function render(){const c=n=>L.filter(l=>l.status===n).length,due=L.filter(l=>l._fu&&l._fu<=today()&&!["Converted","Lost"].includes(l.status)).length;
+ $("stats").innerHTML=`<div class="stat ${fStat?'':'on'}" data-s=""><small>Total leads</small><span class="num">${L.length}</span></div>`+ST.map(s=>`<div class="stat ${fStat===s?'on':''}" data-s="${s}"><small>${s=="New"?"New leads":s=="Converted"?"Converted clients":s=="Lost"?"Lost leads":s}</small><span class="num">${c(s)}</span></div>`).join("")+`<div class="stat" id="duec"><small>Follow-ups due</small><span class="num" style="color:${due?'var(--err)':'var(--c2)'}">${due}</span></div>`;
+ const r=filt();$("cnt").textContent=r.length+" of "+L.length;
+ $("tb").innerHTML=r.map(l=>`<tr class="r" tabindex="0" data-id="${l.id}"><td><b>${esc(l.lead_id)}</b></td><td>${esc(l.company)}</td><td>${esc(l.contact_person)}</td><td>${esc(l.phone)}</td><td>${esc(l.email)}</td><td>${esc(l.industry)}</td><td>${esc(l.services.slice(0,2).join(", "))}${l.services.length>2?` +${l.services.length-2}`:""}</td><td>${esc(l.budget)}</td><td>${fmt(l.created_at)}</td><td><span class="pill ${esc(l.status.split(" ")[0])}">${esc(l.status)}</span></td><td>${esc(l.proposal_stage)}</td><td class="${l._fu&&l._fu<=today()?'due':''}">${fd(l._fu)}</td></tr>`).join("");
+ $("em0").classList.toggle("hid",r.length>0);$("em0").textContent=L.length?"No leads match these filters.":"No leads yet."}
+$("stats").onclick=e=>{const s=e.target.closest(".stat");if(!s)return;if(s.id==="duec"){$("fd").checked=!$("fd").checked}else{fStat=s.dataset.s;$("fs").value=""}render()};
+["q","fs","fi","fb","fp","fd"].forEach(id=>$(id).addEventListener("input",render));
+$("tb").onclick=e=>{const t=e.target.closest("tr.r");if(t)open_(t.dataset.id)};$("tb").onkeydown=e=>{if(e.key==="Enter"){const t=e.target.closest("tr.r");if(t)open_(t.dataset.id)}};
+function closeDr(){$("dr").classList.add("hid");$("ovl").classList.add("hid");cur=null}$("ovl").onclick=closeDr;document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDr()});
+async function open_(id){cur=L.find(l=>l.id===id);if(!cur)return;$("dr").classList.remove("hid");$("ovl").classList.remove("hid");await drawer()}
+async function drawer(){const l=cur;const[n,f]=await Promise.all([sb.from("client_discovery_notes").select("*").eq("lead_uuid",l.id).order("created_at",{ascending:false}),sb.from("client_discovery_followups").select("*").eq("lead_uuid",l.id).order("due_date")]);
+ const A=l.answers||{},kv=(k,v)=>v&&String(v).length?`<b>${k}</b><span>${esc(v)}</span>`:"";
+ const urls=Object.entries(A.urls||{}).filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join("\n");
+ const files=await Promise.all((l.files||[]).map(async x=>{const{data}=await sb.storage.from(G.BUCKET||"client-uploads").createSignedUrl(x.path,300);return `<div class="item">${data?`<a href="${esc(data.signedUrl)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)+" (unavailable)"} <small>· ${esc(x.field)} · ${x.size?(x.size<1024?"<1 KB":Math.round(x.size/1024)+" KB"):""}</small></div>`}));
+ $("dr").innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px"><div><small style="color:var(--mu)">${esc(l.lead_id)} · ${fmt(l.created_at)}</small><h2>${esc(l.company)}</h2></div><button class="btn g" id="xc" aria-label="Close">✕</button></div>
+ <div class="sec"><h3>Lead status</h3><div class="row2"><select id="st">${ST.map(s=>`<option ${s===l.status?'selected':''}>${s}</option>`).join("")}</select><button class="btn" id="sts">Update status</button></div></div>
+ <div class="sec"><h3>Contact & business</h3><div class="kv">${kv("Contact",l.contact_person+(l.designation?", "+l.designation:""))}${kv("Mobile",l.phone)}${kv("WhatsApp",l.whatsapp)}${kv("Email",l.email)}${kv("Website",l.website)}${kv("Location",l.location)}${kv("Industry",l.industry)}</div>
+ <p style="margin:10px 0 0"><a href="https://wa.me/${esc(l.whatsapp.replace(/\D/g,""))}" target="_blank" rel="noopener">Open WhatsApp</a> · <a href="mailto:${esc(l.email)}">Email</a></p></div>
+ <div class="sec"><h3>Requirements</h3><div class="kv">${kv("Services",l.services.join(", "))}${kv("Goals",l.goals.join(", "))}${kv("Budget",l.budget)}${kv("Start",l.start_timeline)}${kv("Support type",l.support_type)}${kv("Platforms",(A.platforms||[]).join(", "))}${kv("Profile URLs",urls)}${kv("Social manager",A.manager)}${kv("Posting",A.freq)}${kv("Audience",A.audience)}${kv("Target locations",A.targetLoc)}${kv("Competitors",A.competitors)}${kv("Challenge",A.challenge)}${kv("Differentiator",A.usp)}${kv("Message",A.message)}</div></div>
+ <div class="sec"><h3>Uploaded documents</h3>${files.join("")||'<small style="color:var(--mu)">No files uploaded.</small>'}</div>
+ <div class="sec"><h3>Proposal preparation</h3><div class="row2"><div><small>Stage</small><select id="ps">${PS.map(s=>`<option ${s===l.proposal_stage?'selected':''}>${s}</option>`).join("")}</select></div><div><small>Due date</small><input type="date" id="pd" value="${l.proposal_due||""}"></div><div><small>Sent on</small><input type="date" id="pe" value="${l.proposal_sent_at||""}"></div><div><small>Proposal link</small><input type="url" id="pl" value="${esc(l.proposal_link||"")}" placeholder="https://"></div></div><p><button class="btn" id="pss">Save proposal tracking</button></p></div>
+ <div class="sec"><h3>Follow-ups</h3><div class="row2"><input type="date" id="fdd" value="${today()}" aria-label="Follow-up date"><select id="fch"><option>Call</option><option>WhatsApp</option><option>Email</option><option>Meeting</option></select></div><input id="fn" placeholder="Follow-up note (optional)" style="margin-top:8px"><p><button class="btn" id="fa">Add follow-up</button></p>
+ ${(f.data||[]).map(x=>`<div class="item"><label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" style="width:auto;height:auto;margin-top:4px" data-f="${x.id}" ${x.done?'checked':''}><span><b class="${!x.done&&x.due_date<=today()?'due':''}">${fd(x.due_date)}</b> · ${esc(x.channel)}${x.note?" — "+esc(x.note):""}${x.done?' <small>(done)</small>':''}</span></label></div>`).join("")}</div>
+ <div class="sec"><h3>Internal notes</h3><textarea id="nt" placeholder="Add an internal note…"></textarea><p><button class="btn" id="na">Add note</button></p>${(n.data||[]).map(x=>`<div class="item">${esc(x.note)}<br><small>${esc(x.author_email||"")} · ${fmt(x.created_at)}</small></div>`).join("")||'<small style="color:var(--mu)">No notes yet.</small>'}</div>`;
+ $("xc").onclick=closeDr;
+ $("sts").onclick=()=>upd({status:$("st").value});
+ $("pss").onclick=()=>upd({proposal_stage:$("ps").value,proposal_due:$("pd").value||null,proposal_sent_at:$("pe").value||null,proposal_link:$("pl").value.trim()||null});
+ $("na").onclick=async()=>{const v=$("nt").value.trim();if(!v)return;const{error}=await sb.from("client_discovery_notes").insert({lead_uuid:l.id,note:v});if(error)return alert(error.message);drawer()};
+ $("fa").onclick=async()=>{if(!$("fdd").value)return;const{error}=await sb.from("client_discovery_followups").insert({lead_uuid:l.id,due_date:$("fdd").value,channel:$("fch").value,note:$("fn").value.trim()||null});if(error)return alert(error.message);await syncFu(l);drawer()};
+ $("dr").querySelectorAll("[data-f]").forEach(c=>c.onchange=async()=>{const{error}=await sb.from("client_discovery_followups").update({done:c.checked,done_at:c.checked?new Date().toISOString():null}).eq("id",c.dataset.f);if(error)return alert(error.message);await syncFu(l);drawer()})}
+async function syncFu(l){const{data}=await sb.from("client_discovery_followups").select("due_date").eq("lead_uuid",l.id).eq("done",false).order("due_date").limit(1);const nf=data&&data[0]?data[0].due_date:null;await sb.from("client_discovery_leads").update({next_follow_up:nf}).eq("id",l.id);l.next_follow_up=nf;l._fu=nf;render()}
+async function upd(p){const{data,error}=await sb.from("client_discovery_leads").update(p).eq("id",cur.id).select().single();if(error)return alert("Update failed: "+error.message);Object.assign(cur,data,{_fu:cur._fu});render();drawer()}
+function rows(){return filt().map(l=>({"Lead ID":l.lead_id,"Business":l.company,"Contact Person":l.contact_person,"Designation":l.designation||"","Phone":l.phone,"WhatsApp":l.whatsapp,"Email":l.email,"Website":l.website||"","Location":l.location||"","Industry":l.industry,"Interested Services":l.services.join("; "),"Goals":l.goals.join("; "),"Budget":l.budget||"","Start":l.start_timeline||"","Support Type":l.support_type||"","Submitted":l.created_at,"Status":l.status,"Proposal Stage":l.proposal_stage,"Proposal Due":l.proposal_due||"","Proposal Sent":l.proposal_sent_at||"","Next Follow-up":l._fu||"","Files":(l.files||[]).length}))}
+const guard=v=>/^[=+\-@\t\r]/.test(v)?"'"+v:v;
+$("csv").onclick=()=>{const r=rows();if(!r.length)return alert("Nothing to export.");const h=Object.keys(r[0]);const c=[h.join(",")].concat(r.map(o=>h.map(k=>'"'+guard(String(o[k]??"")).replace(/"/g,'""')+'"').join(","))).join("\r\n");dl(new Blob(["\ufeff"+c],{type:"text/csv;charset=utf-8"}),"growity-leads-"+today()+".csv")};
+$("xl").onclick=()=>{const r=rows();if(!r.length)return alert("Nothing to export.");const w=XLSX.utils.book_new();XLSX.utils.book_append_sheet(w,XLSX.utils.json_to_sheet(r.map(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==="string"?guard(v):v])))),"Leads");XLSX.writeFile(w,"growity-leads-"+today()+".xlsx")};
+function dl(b,n){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;a.click()}
+if(sb){sb.auth.onAuthStateChange((ev)=>{if(ev==="SIGNED_OUT")wipe()});gate()}
+</script>
+</body>
+</html>

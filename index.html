@@ -272,7 +272,7 @@
       color: #c9e8e8;
       text-decoration: none;
       font: 500 13.5px 'Poppins', sans-serif;
-      padding: 7px 14px;
+      padding: 7px 11px;
       border-radius: 999px;
       transition: all 0.2s ease;
       white-space: nowrap;
@@ -590,12 +590,14 @@
     .cta h2 { color: #04363b; }
     .cta p { color: #05535A; font-size: 18px; max-width: 540px; margin: 0 auto 28px; }
     .cta .btn { background: var(--dark); color: #fff; }
+    .cta .btn.ghost { background: transparent; border: 2px solid var(--dark); color: var(--dark); }
+    .cta .btn.ghost:hover { background: rgba(5, 83, 90, 0.12); color: var(--dark); }
 
     /* Footer */
     footer {
       background: #032b2f;
       color: #b1d4d6;
-      padding: 60px 0 35px;
+      padding: 60px 0 84px;
       font-size: 14px;
       border-top: 1px solid rgba(255,255,255,0.06);
     }
@@ -610,7 +612,7 @@
     footer ul li { margin-bottom: 8px; }
     footer a { color: var(--teal); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
-    .footer-bottom {
+    footer .footer-bottom {
       border-top: 1px solid rgba(255,255,255,0.08);
       margin-top: 40px;
       padding-top: 24px;
@@ -724,7 +726,7 @@
     .desktop-wa:hover { transform: scale(1.05); }
 
     /* Responsive Queries */
-    @media (max-width: 990px) {
+    @media (max-width: 1080px) {
       .nav-links, .nav-actions .btn { display: none; }
       .hamburger { display: flex; }
       .two-col, footer .wrap { grid-template-columns: 1fr; gap: 30px; }
@@ -754,6 +756,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#blog">Blog</a></li>
         <li><a href="#faq">FAQ</a></li>
+        <li><a href="discovery.html">Discovery</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
 
@@ -779,8 +782,12 @@
     <a href="#about">🌿 About Us</a>
     <a href="#blog">📰 Articles &amp; Insights</a>
     <a href="#faq">❓ FAQ</a>
+    <a href="discovery.html">🚀 Business Discovery Form</a>
     <a href="#contact">💬 Contact &amp; Enquiries</a>
-    <a href="admin.html" class="admin-pill" style="align-self: flex-start; margin-top: 10px;">⚙️ Admin CMS Panel</a>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+      <a href="admin.html" class="admin-pill">⚙️ Admin CMS</a>
+      <a href="leads-admin.html" class="admin-pill">📋 Lead Admin</a>
+    </div>
   </div>
 
   <main>
@@ -792,7 +799,7 @@
         <h1 id="cms-hero-title">We grow brands. <span>We build marketers.</span></h1>
         <p class="lead" id="cms-hero-lead">We mix smart AI tools with real marketing experts to help businesses in Wayanad, Kerala, and across India get seen, get high-intent enquiries, and scale sales with precision.</p>
         <div class="hero-btns">
-          <a class="btn" href="#contact">Grow My Business ↗</a>
+          <a class="btn" href="discovery.html">Start Business Discovery ↗</a>
           <a class="btn ghost" href="#why-growity">Why Choose Us</a>
         </div>
         <div>
@@ -1083,6 +1090,11 @@
               <p style="margin: 0; font-size: 16px; color: var(--head);">Main Road, Kalpetta, Wayanad, Kerala - 673121<br><small style="color: var(--text);">Serving clients across Kerala &amp; Pan-India</small></p>
             </div>
             <div class="card" style="padding: 20px;">
+              <span class="badge-tag">Custom Proposal</span>
+              <p style="margin: 0 0 10px; font-size: 14px;">Need a complete, tailored digital growth plan?</p>
+              <a href="discovery.html" class="btn btn-sm">Fill Business Discovery Form ↗</a>
+            </div>
+            <div class="card" style="padding: 20px;">
               <span class="badge-tag">Follow Us</span>
               <div class="social-row" id="contact-social" style="margin-top: 8px;"></div>
             </div>
@@ -1096,7 +1108,10 @@
       <div class="wrap">
         <h2>Ready to scale your brand with Growity?</h2>
         <p>Let's discuss your current numbers, identify growth bottlenecks, and launch a predictable revenue strategy.</p>
-        <a class="btn" href="#contact">Get Your Free Marketing Audit ↗</a>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <a class="btn" href="discovery.html">Start Your Business Discovery ↗</a>
+          <a class="btn ghost" href="#contact">Quick Contact</a>
+        </div>
       </div>
     </section>
   </main>
@@ -1123,6 +1138,7 @@
           <li><a href="#about">About Agency</a></li>
           <li><a href="#blog">Blog &amp; Insights</a></li>
           <li><a href="#faq">FAQ</a></li>
+          <li><a href="discovery.html">Business Discovery</a></li>
           <li><a href="#contact">Contact Us</a></li>
         </ul>
       </div>
@@ -1135,10 +1151,11 @@
 
     <div class="wrap footer-bottom">
       <div>&copy; <span id="currentYear">2026</span> Growity. All rights reserved. | Kalpetta, Wayanad, Kerala</div>
-      <div style="display: flex; gap: 14px; align-items: center;">
+      <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
         <a href="sitemap.xml" target="_blank">Sitemap</a>
         <span>•</span>
         <a href="admin.html" class="admin-pill" title="Content Management System">⚙️ Admin CMS</a>
+        <a href="leads-admin.html" class="admin-pill" title="Supabase Lead Management">📋 Lead Admin</a>
       </div>
     </div>
   </footer>
